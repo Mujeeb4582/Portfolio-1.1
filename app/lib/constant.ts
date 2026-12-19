@@ -1,12 +1,12 @@
-import { CSSIcon, HTMLIcon, JSIcon, ReactIcon } from '@/app/ui/svgs'
 import type {
-  AboutParagraph,
+  AskQuestion,
   Education,
   Experience,
   NavLink,
   PersonalInfo,
   Project,
   Skill,
+  SkillCategory,
 } from '@/app/lib/types'
 
 // ---------------------------------------------------------------------------
@@ -20,44 +20,33 @@ export const PERSONAL_INFO: PersonalInfo = {
   whatsApp: '+92-3479334219',
   github: 'https://github.com/Mujeeb4582',
   linkedIn: 'https://www.linkedin.com/in/rahman-mujeeb/',
-  bio: "Senior full-stack and AI integration engineer with 3+ years of production experience building web and mobile apps in TypeScript, Next.js, React, React Native, Node.js and Python. Sole developer at AcceliDx, a health-tech startup: I build, test and deploy a women's health app for web, Android and iOS, and built a smart-mirror voice companion on the OpenAI Realtime API with face and voice sign-in. Before that, I worked on 5 products at Wonder Crafts and on React Native apps for a ride-hailing service and Saudi Arabia's Ministry of Investment.",
-  stats: {
-    yearsExperience: 3,
-    projectsCompleted: 9,
-    technologiesUsed: 50,
-  },
+  location: 'Karachi, Pakistan. I work remotely.',
+  bio: "I’m a senior full-stack and AI integration engineer with 3+ years of production work in TypeScript, Next.js, React, React Native, Node.js and Python. At AcceliDx, a health-tech startup, I’m the only developer: I build, test and ship a women’s health app for web, Android and iOS, and I built a smart-mirror voice coach on the OpenAI Realtime API with face and voice sign-in. Before that I worked on five products at Wonder Crafts and on React Native apps for a ride-hailing company and Saudi Arabia’s Ministry of Investment.",
 }
 
 // ---------------------------------------------------------------------------
-// About
+// Hero questions: each answer is a fact from the CV, in my own words
 // ---------------------------------------------------------------------------
 
-export const ABOUT_PARAGRAPHS: AboutParagraph[] = [
-  [
-    { text: 'Back in 2020, I dove headfirst into web development and discovered a passion for turning complex problems into elegant, user-friendly interfaces. Fast-forward to today, and I’ve had the privilege of building software for a ' },
-    { text: 'real-estate AI platform', highlight: true },
-    { text: ', a ' },
-    { text: 'government enterprise app', highlight: true },
-    { text: ', a ' },
-    { text: 'health-tech startup', highlight: true },
-    { text: ', and several other ' },
-    { text: 'startups', highlight: true },
-    { text: '.' },
-  ],
-  [
-    { text: 'These days I’m the sole developer at ' },
-    { text: 'AcceliDx', highlight: true, href: 'https://accelidx.com' },
-    { text: ', a health-tech startup, where I design, build, test and deploy everything: a women’s health app for web, Android and iOS, and a smart-mirror voice coach built on the OpenAI Realtime API with face and voice sign-in. Before that, I spent three years at ' },
-    { text: 'Wonder Crafts', highlight: true, href: 'https://wondercrafts.com' },
-    { text: ' working on five web and mobile products across real estate, media and marketing. I enjoy building things that live at the intersection of design and engineering — products that look great and are built with solid, maintainable code.' },
-  ],
-  [
-    { text: 'When I’m not at the computer, I’m usually exploring new technologies, contributing to open-source, or experimenting with ' },
-    { text: 'LLM integrations', highlight: true },
-    { text: ' and ' },
-    { text: 'agentic AI workflows', highlight: true },
-    { text: '.' },
-  ],
+export const ASK_QUESTIONS: AskQuestion[] = [
+  {
+    question: 'What are you working on now?',
+    answer:
+      "Two things at AcceliDx. A women’s health app that runs on web, Android and iOS, and a voice coach for a smart mirror, built on the OpenAI Realtime API with face and voice sign-in. I’m the only developer, so I design, build, test and deploy all of it.",
+    source: 'AcceliDx, since April 2026',
+  },
+  {
+    question: 'How do you test your work?',
+    answer:
+      "The smart-mirror project has about 11,000 automated tests, and six CI gates run on every push. On the health app, pgTAP tests check on every run that one user can never read another user’s health data.",
+    source: 'Vitest, Playwright, pgTAP, GitHub Actions',
+  },
+  {
+    question: 'What do you build with?',
+    answer:
+      'TypeScript wherever I can. Next.js and React on the web, React Native and Expo on mobile, Node.js and FastAPI on the server, and Supabase with Postgres for data. I ship with Docker on Vercel and Hetzner.',
+    source: 'The full list is in the stack section',
+  },
 ]
 
 // ---------------------------------------------------------------------------
@@ -66,15 +55,31 @@ export const ABOUT_PARAGRAPHS: AboutParagraph[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: "Women's Health Software",
+    title: 'Smart-Mirror Voice Companion',
+    company: 'AcceliDx',
     description:
-      'Cycle-tracking and daily wellness app on web, Android and iOS, used by the CEO, CTO and early testers. Next.js web app and admin panel on Supabase, with Postgres row-level security that keeps each user’s health data private (checked by pgTAP tests on every run), cycle logic that flags irregular, missed and long periods, voice check-ins transcribed by a self-hosted Whisper model, and an Expo app that talks only to the server’s API.',
+      'A voice health coach for a 32-inch mirror and a phone. Sessions are pre-warmed so they start in under 300 ms, people can interrupt the coach mid-sentence, and returning users sign in with their face and voice through a FastAPI service. It is a prototype, paused before public release.',
+    fact: { value: '<300 ms', label: 'to start a voice session' },
     techStack: [
       'Next.js 16',
       'React 19',
       'TypeScript',
-      'TailwindCSS',
-      'shadcn/ui',
+      'FastAPI',
+      'OpenAI Realtime API',
+      'InsightFace',
+      'WeSpeaker',
+      'Docker',
+      'Hetzner',
+    ],
+  },
+  {
+    title: "Women’s Health Software",
+    company: 'AcceliDx',
+    description:
+      "Cycle tracking and daily check-ins for a client, live and used by the CEO, CTO and early testers. Postgres row-level security keeps each woman’s data in her own rows, and pgTAP tests check those rules on every run. Check-ins can be spoken; a self-hosted Whisper model transcribes them.",
+    fact: { value: '3 platforms', label: 'web, Android and iOS on one account' },
+    techStack: [
+      'Next.js 16',
       'Expo',
       'Supabase',
       'PostgreSQL',
@@ -83,131 +88,64 @@ export const PROJECTS: Project[] = [
       'Vercel',
       'pgTAP',
     ],
-    role: 'Senior Full-Stack Web Developer',
-    company: 'AcceliDx',
-    type: 'web',
     liveUrl: 'https://women-health.accelidx.com',
   },
   {
-    title: 'Smart-Mirror Voice Companion',
-    description:
-      'Voice AI health coach for a 32-inch mirror and a phone (prototype, paused before public release). Real-time voice coaching on the OpenAI Realtime API over WebRTC with sessions that start in under 300 ms, voice-intent routing, wake-word listening and barge-in, and face and voice sign-in through a FastAPI service (InsightFace, WeSpeaker). About 11,000 automated tests and six CI gates on every push.',
-    techStack: [
-      'Next.js 16',
-      'React 19',
-      'TypeScript',
-      'FastAPI',
-      'Python',
-      'Supabase',
-      'OpenAI Realtime API',
-      'InsightFace',
-      'WeSpeaker',
-      'Docker',
-      'Hetzner',
-      'Vitest',
-      'Playwright',
-    ],
-    role: 'Senior Full-Stack Web Developer',
-    company: 'AcceliDx',
-    type: 'web',
-  },
-  {
     title: 'Buildable',
-    description:
-      'AI platform that automates professional real-estate work. Next.js and Supabase app with Python scrapers and LLM features, traced with Langfuse, with the frontend and backend deployed on a VPS.',
-    techStack: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Python',
-      'Supabase',
-      'PostgreSQL',
-      'Langfuse',
-      'Docker',
-    ],
-    role: 'Full-Stack Web Developer',
     company: 'Wonder Crafts',
-    type: 'web',
+    description:
+      'An AI platform that automates professional real-estate work. I worked on the Next.js and Supabase app, the Python scrapers and the LLM features, traced with Langfuse, and deployed it on a VPS.',
+    techStack: ['Next.js', 'Supabase', 'Python', 'Langfuse', 'Docker'],
     liveUrl: 'https://www.runbuildable.com/',
   },
   {
-    title: 'MISA App',
-    description:
-      "Large React Native app for Saudi Arabia's Ministry of Investment that automates industrial investment and licensing services. Built sign-in and authorization flows for enterprise access control, in-app real-time chat, and integrations with government backend APIs.",
-    techStack: ['React Native', 'TypeScript', 'Zustand', 'REST APIs'],
-    role: 'React Native Developer',
-    company: 'RGX Labs',
-    type: 'mobile',
-  },
-  {
-    title: 'Ride-Hailing App',
-    description:
-      'Ride-hailing app for iOS and Android with live driver tracking, route rendering and distance calculation on the Google Maps SDK, and ride status synced in real time.',
-    techStack: [
-      'React Native',
-      'TypeScript',
-      'Redux',
-      'Zustand',
-      'Google Maps SDK',
-      'REST APIs',
-      'Firebase',
-    ],
-    role: 'React Native Developer',
-    company: 'Techiosis',
-    type: 'mobile',
-  },
-  {
     title: 'Re-View',
-    description:
-      'Survey platform for collecting user responses to custom questions. Next.js and Ant Design on a Hasura GraphQL and PostgreSQL backend hosted on AWS, with Cypress end-to-end tests.',
-    techStack: [
-      'Next.js',
-      'TypeScript',
-      'Ant Design',
-      'Hasura',
-      'GraphQL',
-      'PostgreSQL',
-      'AWS',
-      'Cypress',
-    ],
-    role: 'Full-Stack Web Developer',
     company: 'Wonder Crafts',
-    type: 'web',
+    description:
+      'A survey platform for collecting answers to custom questions. I built features in Next.js and Ant Design on a Hasura GraphQL and Postgres backend on AWS, with Cypress tests.',
+    techStack: ['Next.js', 'Ant Design', 'Hasura', 'GraphQL', 'AWS', 'Cypress'],
     liveUrl: 'https://re-view.ai/',
   },
   {
     title: 'LSTN',
-    description:
-      'AI transcription SaaS for the media industry. React, Redux and Firebase app with Cypress end-to-end tests.',
-    techStack: ['React', 'Redux', 'TypeScript', 'Firebase', 'Cypress'],
-    role: 'Full-Stack Web Developer',
     company: 'Wonder Crafts',
-    type: 'web',
+    description:
+      'AI transcription software for the media industry, built with React, Redux and Firebase and tested end to end with Cypress.',
+    techStack: ['React', 'Redux', 'Firebase', 'Cypress'],
     liveUrl: 'https://lstn.ai',
   },
   {
     title: 'WellShared',
-    description:
-      'Contextual ad-placement SaaS. React, Redux and Firebase web app plus the WellShared Chrome extension.',
-    techStack: ['React', 'Redux', 'TypeScript', 'Firebase', 'Chrome Extension'],
-    role: 'Full-Stack Web Developer',
     company: 'Wonder Crafts',
-    type: 'web',
+    description:
+      'Contextual ad placement. I built the React and Firebase web app and the WellShared Chrome extension.',
+    techStack: ['React', 'Redux', 'Firebase', 'Chrome Extension'],
     liveUrl: 'https://wellshared.ai/',
   },
   {
     title: 'Routinish',
-    description:
-      'React Native and Firebase app for planning goals, daily habits and routines.',
-    techStack: ['React Native', 'Firebase'],
-    role: 'Full-Stack Web Developer',
     company: 'Wonder Crafts',
-    type: 'mobile',
+    description: 'A React Native and Firebase app for planning goals, habits and daily routines.',
+    techStack: ['React Native', 'Firebase'],
+  },
+  {
+    title: 'Ride-Hailing App',
+    company: 'Techiosis',
+    description:
+      'An iOS and Android ride-hailing app with live driver tracking, route drawing and distance calculation on the Google Maps SDK. Ride status syncs in real time.',
+    techStack: ['React Native', 'Redux', 'Zustand', 'Google Maps SDK', 'Firebase'],
+  },
+  {
+    title: 'MISA App',
+    company: 'RGX Labs',
+    description:
+      "A large React Native app that automates investment and licensing services for Saudi Arabia’s Ministry of Investment. I built the sign-in and access-control flows and the in-app chat, and connected the government backend APIs.",
+    techStack: ['React Native', 'TypeScript', 'Zustand', 'REST APIs'],
   },
 ]
 
 // ---------------------------------------------------------------------------
-// Experience
+// Experience (products for each company come from PROJECTS)
 // ---------------------------------------------------------------------------
 
 export const EXPERIENCE: Experience[] = [
@@ -216,72 +154,34 @@ export const EXPERIENCE: Experience[] = [
     role: 'Senior Full-Stack Web Developer',
     dateRange: 'Apr 2026 – Present',
     location: 'Remote',
-    responsibilities: [
-      'Sole developer at an early-stage health-tech startup: I design, build, test and deploy everything',
-      "Built a women's health app for web, Android and iOS with Next.js, TypeScript, Supabase and Expo, live at women-health.accelidx.com",
-      'Limited each user’s health data to her own rows with Postgres row-level security, with pgTAP tests that check the access rules on every run',
-      'Wrote the cycle logic (irregular, missed and long periods linked to cycle phases and tips) and added voice check-ins transcribed by a self-hosted Whisper model',
-      'Built real-time voice coaching for a smart mirror on the OpenAI Realtime API over WebRTC, with pre-warmed sessions under 300 ms, cost tracking and rate limits',
-      'Built face and voice sign-in with a FastAPI service (InsightFace, WeSpeaker ONNX) that issues signed session tokens',
-      'Wrote about 11,000 automated tests with six CI gates per push; deployed on Hetzner with Docker and Dokploy, Vercel staging and GitHub Actions',
-    ],
-    projects: [
-      { title: "Women's Health Software" },
-      { title: 'Smart-Mirror Voice Companion' },
-    ],
+    summary: "I’m the only developer at this early-stage health-tech startup, so I design, build, test and deploy everything.",
   },
   {
     company: 'Wonder Crafts',
     role: 'Full-Stack Web Developer',
     dateRange: 'May 2023 – Apr 2026',
     location: 'Remote',
-    responsibilities: [
-      'Worked on 5 web and mobile products across real estate, media and marketing, front end and back end',
-      'Buildable: developed the Next.js and Supabase app, Python scrapers and LLM features traced with Langfuse, and deployed it on a VPS',
-      'Re-View: developed features in Next.js and Ant Design on a Hasura GraphQL and PostgreSQL backend on AWS, with Cypress tests',
-      'LSTN and WellShared: developed React, Redux and Firebase apps and the WellShared Chrome extension',
-      'Routinish: built a React Native and Firebase app for goals, habits and routines',
-    ],
-    projects: [
-      { title: 'Buildable' },
-      { title: 'Re-View' },
-      { title: 'LSTN' },
-      { title: 'WellShared' },
-      { title: 'Routinish' },
-    ],
+    summary: 'Front end and back end on five web and mobile products in real estate, media and marketing.',
   },
   {
     company: 'Techiosis',
     role: 'React Native Developer (Part-time)',
     dateRange: 'May 2025 – Dec 2025',
     location: 'Remote',
-    responsibilities: [
-      'Developed a ride-hailing app for iOS and Android with live driver tracking, route rendering and distance calculation on the Google Maps SDK',
-      'Connected REST APIs for rides, drivers and trip status, and managed authentication and live-update state with Redux and Zustand',
-    ],
-    projects: [{ title: 'Ride-Hailing App' }],
   },
   {
     company: 'RGX Labs',
     role: 'React Native Developer (Part-time)',
     dateRange: 'Nov 2024 – Apr 2025',
     location: 'Remote',
-    responsibilities: [
-      "Worked on a large React Native app for Saudi Arabia's Ministry of Investment (MISA) that automates industrial investment and licensing services",
-      'Built sign-in and authorization flows to meet enterprise access-control requirements, and in-app chat for real-time messaging',
-      'Integrated government backend APIs for digital services, data validation and business workflows',
-    ],
-    projects: [{ title: 'MISA App' }],
   },
   {
     company: 'Microverse',
     role: 'Mentor (Volunteer)',
     dateRange: 'Nov 2022 – May 2023',
     location: 'Remote',
-    responsibilities: [
-      'Reviewed code for 8–10 junior developers each week over Zoom, Slack and Google Meet, showing them clearer ways to organize code, debug and follow best practices',
-    ],
-    projects: [],
+    summary:
+      'I reviewed code for 8 to 10 junior developers every week over Zoom, Slack and Google Meet, and showed them cleaner ways to structure and debug their work.',
   },
 ]
 
@@ -294,19 +194,28 @@ export const EDUCATION: Education[] = [
     institution: 'Microverse',
     degree: 'Full-Stack Web Development Program (Full-time)',
     location: 'San Francisco, USA (Remote)',
-    note: '1,300+ hours, 30+ projects',
+    note: '1,300+ hours of algorithms, data structures and full-stack work, pair programming every day, and 30+ projects.',
   },
   {
     institution: 'NUCES-FAST',
     degree: 'Electrical Engineering',
     location: 'Pakistan',
-    note: "Dean's List in three semesters",
+    note: "C, C++, Python, PLCs and embedded systems. Dean’s List in three semesters.",
   },
 ]
 
 // ---------------------------------------------------------------------------
 // Skills
 // ---------------------------------------------------------------------------
+
+/** Display order and headings for the stack section. */
+export const SKILL_GROUPS: { category: SkillCategory; label: string }[] = [
+  { category: 'LLM/AI', label: 'AI and voice' },
+  { category: 'Frontend', label: 'Web' },
+  { category: 'Mobile', label: 'Mobile' },
+  { category: 'Backend', label: 'Backend and data' },
+  { category: 'Tools', label: 'Testing and shipping' },
+]
 
 export const SKILLS: Skill[] = [
   // Frontend — core
@@ -353,11 +262,7 @@ export const SKILLS: Skill[] = [
   { name: 'Whisper', category: 'LLM/AI', proficiency: 'proficient' },
   { name: 'Gemini API', category: 'LLM/AI', proficiency: 'proficient' },
   { name: 'Langfuse', category: 'LLM/AI', proficiency: 'proficient' },
-  {
-    name: 'Prompt Engineering',
-    category: 'LLM/AI',
-    proficiency: 'proficient',
-  },
+  { name: 'Prompt Engineering', category: 'LLM/AI', proficiency: 'proficient' },
   { name: 'Streaming Responses', category: 'LLM/AI', proficiency: 'proficient' },
   // Tools — core
   { name: 'Git', category: 'Tools', proficiency: 'core' },
@@ -386,19 +291,10 @@ export const SKILLS: Skill[] = [
 // ---------------------------------------------------------------------------
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Now', href: '#now' },
+  { label: 'Before', href: '#before' },
+  { label: 'Stack', href: '#stack' },
 ]
 
-// ---------------------------------------------------------------------------
-// Language Icons — kept for backward compatibility with skillsCard and languageIcons components
-// ---------------------------------------------------------------------------
-
-export const LANGUAGE_ICONS = [
-  { name: 'HTML', color: '#E54F26', icon: HTMLIcon },
-  { name: 'CSS', color: '#0C73B9', icon: CSSIcon },
-  { name: 'JS', color: '#E7A020', icon: JSIcon },
-  { name: 'React', color: '#28A9E0', icon: ReactIcon },
-]
+/** Path of the downloadable CV in /public. */
+export const CV_PATH = '/mujeeb-resume.pdf'

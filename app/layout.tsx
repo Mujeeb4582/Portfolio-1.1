@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
-import MobileNav from '@/app/ui/mobile-nav'
 
 import { Inter, JetBrains_Mono } from 'next/font/google'
-import { ClientThemeProvider } from './ui/theme/clientThemeProvider'
 import { PERSONAL_INFO } from '@/app/lib/constant'
 
 const inter = Inter({
@@ -20,7 +18,8 @@ const jetbrainsMono = JetBrains_Mono({
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mujeeb.vercel.app'
 const metadataBase = new URL(SITE_URL)
 const title = `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`
-const description = PERSONAL_INFO.bio.slice(0, 160)
+// The bio's first sentence fits the ~160-character meta description without cutting a word.
+const description = `${PERSONAL_INFO.bio.split('. ')[0]}.`
 
 export const metadata: Metadata = {
   metadataBase,
@@ -65,13 +64,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme')||'midnight_steel';document.documentElement.classList.add(t)}catch(e){}})()`,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -82,10 +76,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased font-inter`}
       >
-        <ClientThemeProvider>
-          <MobileNav />
-          {children}
-        </ClientThemeProvider>
+        {children}
       </body>
     </html>
   )

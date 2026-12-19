@@ -2,19 +2,16 @@ import { render, screen } from '@testing-library/react'
 import AboutSection from '@/app/ui/homepage/aboutSection'
 
 describe('AboutSection', () => {
-  it('ABOUT-01: renders bio text from PERSONAL_INFO.bio', () => {
+  it('ABOUT-01: renders the paragraphs from ABOUT_PARAGRAPHS', () => {
     render(<AboutSection />)
-    expect(screen.getByText(/Full-Stack Web Developer with 4\+ years/)).toBeInTheDocument()
+    expect(screen.getByText(/the sole developer at/)).toBeInTheDocument()
+    expect(screen.getByText(/agentic AI workflows/)).toBeInTheDocument()
   })
 
-  it('ABOUT-02: renders stats with values 4+, 6+, 20+ and correct labels', () => {
+  it('ABOUT-02: company highlights link out to their sites', () => {
     render(<AboutSection />)
-    expect(screen.getByText('4+')).toBeInTheDocument()
-    expect(screen.getByText('6+')).toBeInTheDocument()
-    expect(screen.getByText('20+')).toBeInTheDocument()
-    expect(screen.getByText('Years Experience')).toBeInTheDocument()
-    expect(screen.getByText('Projects Completed')).toBeInTheDocument()
-    expect(screen.getByText('Technologies')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'AcceliDx' })).toHaveAttribute('href', 'https://accelidx.com')
+    expect(screen.getByRole('link', { name: 'Wonder Crafts' })).toHaveAttribute('href', 'https://wondercrafts.com')
   })
 
   it('ABOUT-03: does NOT render a profile photo in about section', () => {

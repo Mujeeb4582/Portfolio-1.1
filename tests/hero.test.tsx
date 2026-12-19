@@ -2,15 +2,15 @@ import { render, screen } from '@testing-library/react'
 import HeroSection from '@/app/ui/homepage/heroSection'
 
 describe('HeroSection', () => {
-  it('HERO-01: renders name "Mujeeb ur Rahman" and title "Full-Stack Web Developer"', () => {
+  it('HERO-01: renders name "Mujeeb ur Rahman" and title "Senior Full-Stack & AI Integration Engineer"', () => {
     render(<HeroSection />)
     expect(screen.getByText('Mujeeb ur Rahman')).toBeInTheDocument()
-    expect(screen.getByText('Full-Stack Web Developer')).toBeInTheDocument()
+    expect(screen.getByText('Senior Full-Stack & AI Integration Engineer')).toBeInTheDocument()
   })
 
   it('HERO-02: renders hero photo with src="/profile.jpg"', () => {
     render(<HeroSection />)
-    const img = screen.getByAltText('Mujeeb ur Rahman — Full-Stack Web Developer')
+    const img = screen.getByAltText('Mujeeb ur Rahman — Senior Full-Stack & AI Integration Engineer')
     expect(img).toBeInTheDocument()
   })
 

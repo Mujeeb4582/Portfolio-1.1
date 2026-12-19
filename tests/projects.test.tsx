@@ -1,36 +1,39 @@
 import { render, screen } from '@testing-library/react'
 import ProjectsSection from '@/app/ui/homepage/projectsSection'
+import { PROJECTS } from '@/app/lib/constant'
 
 describe('ProjectsSection', () => {
   it('PROJ-01: renders "Projects" section heading', () => {
     render(<ProjectsSection />)
     const heading = screen.getByRole('heading', { level: 2, name: 'Projects' })
     expect(heading).toBeInTheDocument()
-    expect(heading).toHaveAttribute('id', 'projects-heading')
   })
 
-  it('PROJ-01: section has correct aria-labelledby and id', () => {
+  it('PROJ-01: section has id and an accessible label', () => {
     render(<ProjectsSection />)
     const section = document.getElementById('projects')
     expect(section).toBeInTheDocument()
-    expect(section).toHaveAttribute('aria-labelledby', 'projects-heading')
+    expect(section).toHaveAttribute('aria-label', 'Projects')
   })
 
-  it('PROJ-01: all 6 project titles are rendered as h3 headings', () => {
+  it('PROJ-01: all 9 project titles are rendered as h3 headings', () => {
     render(<ProjectsSection />)
     // Use getAllByText since project title also appears in the browser URL bar
     expect(screen.getAllByText('Buildable').length).toBeGreaterThan(0)
     expect(screen.getAllByText('MISA App').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Uber-like App').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Ride-Hailing App').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Re-View').length).toBeGreaterThan(0)
     expect(screen.getAllByText('LSTN').length).toBeGreaterThan(0)
     expect(screen.getAllByText('WellShared').length).toBeGreaterThan(0)
+    expect(screen.getAllByText("Women's Health Software").length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Smart-Mirror Voice Companion').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Routinish').length).toBeGreaterThan(0)
   })
 
   it('PROJ-01: every project title uses an h3 heading', () => {
     render(<ProjectsSection />)
     const projectHeadings = screen.getAllByRole('heading', { level: 3 })
-    expect(projectHeadings).toHaveLength(7)
+    expect(projectHeadings).toHaveLength(9)
   })
 
   it('PROJ-02: Buildable renders as FeaturedProjectCard with border-t-brand1', () => {
@@ -51,20 +54,19 @@ describe('ProjectsSection', () => {
     expect(cards.length).toBeGreaterThan(0)
   })
 
-  it('PROJ-03: no action link buttons shown when all projects have no liveUrl or githubUrl', () => {
+  it('PROJ-03: Live Demo links render for projects with a liveUrl', () => {
     render(<ProjectsSection />)
-    // All PROJECTS in constant.ts have no liveUrl/githubUrl, so no Live Demo or View on GitHub buttons
-    expect(screen.queryByText('Live Demo')).not.toBeInTheDocument()
+    expect(screen.getAllByText('Live Demo').length).toBeGreaterThan(0)
     expect(screen.queryByText('View on GitHub')).not.toBeInTheDocument()
   })
 
-  it('PROJ-04: all 6 projects come from PROJECTS array (descriptions match constant data)', () => {
+  it('PROJ-04: projects come from PROJECTS array (descriptions match constant data)', () => {
     render(<ProjectsSection />)
     expect(
-      screen.getByText(/AI-powered real estate analytics platform/)
+      screen.getByText(/AI platform that automates professional real-estate work/)
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/Large-scale enterprise mobile application/)
+      screen.getByText(/Large React Native app for Saudi Arabia/)
     ).toBeInTheDocument()
   })
 
@@ -100,10 +102,8 @@ describe('ProjectsSection', () => {
     expect(section?.innerHTML).toContain('rounded-[2rem]')
   })
 
-  it('PROJ-05: grid section renders PROJECTS[1..5] in a 2-column grid container', () => {
+  it('PROJ-05: renders one card per entry in PROJECTS', () => {
     render(<ProjectsSection />)
-    // We verify that the grid div exists with md:grid-cols-2
-    const section = document.getElementById('projects')
-    expect(section?.innerHTML).toContain('md:grid-cols-2')
+    expect(screen.getAllByRole('article')).toHaveLength(PROJECTS.length)
   })
 })

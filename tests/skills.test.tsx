@@ -17,7 +17,7 @@ describe('SkillsSection', () => {
     expect(svgs.length).toBeGreaterThan(0)
   })
 
-  it('SKILL-03: renders all 35 skill names', () => {
+  it('SKILL-03: renders every skill name', () => {
     render(<SkillsSection />)
     const skillNames = [
       'React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'TailwindCSS',
@@ -25,7 +25,7 @@ describe('SkillsSection', () => {
       'Node.js', 'PostgreSQL', 'Ruby on Rails', 'Express.js', 'Supabase', 'Firebase',
       'MySQL', 'MongoDB', 'Python', 'AWS', 'Ruby',
       'React Native',
-      'OpenAI API', 'Gemini API', 'LiteLLM', 'Langfuse', 'Prompt Engineering',
+      'OpenAI API', 'Gemini API', 'Whisper', 'Langfuse', 'Prompt Engineering',
       'Git', 'GitHub', 'Docker', 'Cypress', 'TDD', 'Render', 'Netlify',
     ]
     skillNames.forEach(name => {

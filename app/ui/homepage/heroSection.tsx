@@ -104,7 +104,7 @@ export default function HeroSection() {
       <AnimateIn delay={0.2} className="relative shrink-0 overflow-hidden rounded-2xl border-2 border-brand1 shadow-[0_0_24px_rgba(18,247,214,0.25)]">
         <Image
           src="/profile.jpg"
-          alt="Mujeeb ur Rahman — Full-Stack Web Developer"
+          alt={`${PERSONAL_INFO.name} — ${PERSONAL_INFO.title}`}
           width={380}
           height={460}
           className="object-cover"

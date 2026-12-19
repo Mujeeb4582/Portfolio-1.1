@@ -1,25 +1,24 @@
-import AboutSection from '@/app/ui/homepage/aboutSection'
-import ExperienceSection from '@/app/ui/homepage/experienceSection'
-import ProjectsSection from '@/app/ui/homepage/projectsSection'
-import SiteFooter from '@/app/ui/homepage/siteFooter'
-import SkillsSection from '@/app/ui/homepage/skillsSection'
-import SidebarNav from '@/app/ui/sidebar-nav'
+import { AskHero } from '@/app/ui/homepage/askHero'
+import { BeforeSection } from '@/app/ui/homepage/beforeSection'
+import { ContactSection, SiteFooter } from '@/app/ui/homepage/contactSection'
+import { NowSection } from '@/app/ui/homepage/nowSection'
+import { SiteHeader } from '@/app/ui/homepage/siteHeader'
+import { StackSection } from '@/app/ui/homepage/stackSection'
 
 export default function Home() {
   return (
-    <div className="mx-auto min-h-screen max-w-7xl px-6 md:px-12 lg:px-24">
-      <div className="lg:flex lg:justify-between lg:gap-4">
-        {/* Left: sticky sidebar with name, title, bio, nav, socials */}
-        <SidebarNav />
-
-        {/* Right: scrollable content */}
-        <main id="content" className="pt-24 lg:w-1/2 lg:py-24">
-          <AboutSection />
-          <SkillsSection />
-          <ExperienceSection />
-          <ProjectsSection />
-          <SiteFooter />
+    // the soft teal light behind the hero is what the glass panel blurs
+    <div className="min-h-screen bg-[radial-gradient(50%_50%_at_50%_45%,var(--color-glow),transparent_70%)] bg-size-[100%_1100px] bg-no-repeat">
+      <SiteHeader />
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <main id="content">
+          <AskHero />
+          <NowSection />
+          <BeforeSection />
+          <StackSection />
+          <ContactSection />
         </main>
+        <SiteFooter />
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
+import { PERSONAL_INFO } from '@/app/lib/constant'
 
-export const alt = 'Mujeeb ur Rahman — Full-Stack Web Developer'
+export const alt = `${PERSONAL_INFO.name}, ${PERSONAL_INFO.title}`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -22,13 +23,13 @@ export default function Image() {
         }}
       >
         <div style={{ fontSize: '64px', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-1px' }}>
-          Mujeeb ur Rahman
+          {PERSONAL_INFO.name}
         </div>
         <div style={{ fontSize: '32px', color: '#12F7D6', fontWeight: 500 }}>
-          Full-Stack Web Developer
+          {PERSONAL_INFO.title}
         </div>
         <div style={{ fontSize: '20px', color: '#98FAEC', marginTop: '8px', textAlign: 'center', maxWidth: '800px' }}>
-          React · Next.js · TypeScript · React Native
+          I build AI you can talk to.
         </div>
       </div>
     ),

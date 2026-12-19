@@ -1,9 +1,11 @@
+/* Hallmark · v2.0.0 · theme: custom · idea: "the portfolio answers like the voice coach he built: ask, and it replies from the CV" · vibe: "conversational, liquid, warm-technical, quick" · paper #1A1E23 dark · accent #12F7D6 teal (project brief) · faces Inter, JetBrains Mono (project brief) · hero: a liquid-glass transcript with three questions to tap · posture dark/grotesk/chromatic-teal */
+/* Hallmark · critique P4 H4 C4 S4 E4 F3 · glass is the conversation surface and the contact panel, everything else sits on the ground */
+/* Hallmark · answered F24 · the hairline is the lit glass edge and the shadow is its lift off the page, two parts of one material */
+/* Hallmark · waive 26b · no form control or aria-disabled on the page · the question chips are toggles that are never disabled */
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @source not "../.planning";
-
-@custom-variant dark (&:where(.dark, .dark *));
 
 /* Font tokens resolve a var chain (next/font → Tailwind token), which requires `@theme inline` */
 @theme inline {
@@ -17,125 +19,132 @@
   --color-brand2: #98FAEC;
   --color-bg1: #292F36;
   --color-bg2: #1A1E23;
-  --color-grey: #43454D;
-  --color-white: #FFFFFF;
 
-  /* shadcn/ui semantic tokens — light theme (cool slate palette for cyan accent) */
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(222 47% 11%);
-  --color-card: hsl(210 20% 98%);
-  --color-card-foreground: hsl(222 47% 11%);
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(222 47% 11%);
-  --color-primary: hsl(222 47% 11%);
-  --color-primary-foreground: hsl(210 40% 98%);
-  --color-secondary: hsl(210 40% 96%);
-  --color-secondary-foreground: hsl(222 47% 11%);
-  --color-muted: hsl(210 40% 96%);
-  --color-muted-foreground: hsl(215 16% 47%);
-  --color-accent: hsl(210 40% 96%);
-  --color-accent-foreground: hsl(222 47% 11%);
-  --color-destructive: hsl(0 84.2% 60.2%);
-  --color-border: hsl(214 20% 90%);
-  --color-input: hsl(214 20% 90%);
-  --color-ring: hsl(222 47% 11%);
+  /* Liquid-glass palette (dark only).
+     Contrast on ground #1A1E23: ink 16.4:1, ink-2 #B9C1CA 9.6:1, brand2 14.6:1; on-accent on brand1 13:1. */
+  --color-ground: #1A1E23;
+  --color-ground-2: #292F36;
+  --color-ink: #F4F6F8;
+  --color-ink-2: #B9C1CA;
+  --color-on-accent: #04201C;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-glass: rgb(41 47 54 / 0.58);
+  --color-glass-hi: rgb(255 255 255 / 0.24);
+  --color-glass-lo: rgb(255 255 255 / 0.05);
+  --color-shade: rgb(0 0 0 / 0.55);
+  --color-glow: rgb(18 247 214 / 0.16);
+  --color-bar: rgb(26 30 35 / 0.8);
 
-  /* Border radius */
+  /* shadcn/ui semantic tokens, mapped to the dark palette for the remaining primitives */
+  --color-background: #1A1E23;
+  --color-foreground: #F4F6F8;
+  --color-card: #292F36;
+  --color-card-foreground: #F4F6F8;
+  --color-popover: #292F36;
+  --color-popover-foreground: #F4F6F8;
+  --color-primary: #12F7D6;
+  --color-primary-foreground: #04201C;
+  --color-secondary: #292F36;
+  --color-secondary-foreground: #F4F6F8;
+  --color-muted: #292F36;
+  --color-muted-foreground: #B9C1CA;
+  --color-accent: #292F36;
+  --color-accent-foreground: #F4F6F8;
+  --color-destructive: #F87171;
+  --color-border: rgb(255 255 255 / 0.14);
+  --color-input: rgb(255 255 255 / 0.14);
+  --color-ring: #12F7D6;
+
   --radius: 0.5rem;
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  /* Tech color tokens (used by language badge components) */
-  --color-html: #E54F26;
-  --color-css: #0C73B9;
-  --color-js: #E7A020;
-  --color-react-color: #28A9E0;
-
-  /* Background image tokens (decorative section backgrounds) */
-  --background-image-about-bg: url('/aboutBackground.png');
-  --background-image-skills-bg: url('/skillsBackground.png');
-
-  /* Typography scale — Phase 2 */
-  --font-size-h2-u: 2.25rem;       /* 36px — Inter 700, section headings, hero name/title */
-  --font-size-h2-m: 1.75rem;       /* 28px — JetBrains Mono 700, stat accent */
-  --font-size-number-m: 1.75rem;   /* 28px — JetBrains Mono 700, stat numbers */
-  --font-size-para-m: 1rem;        /* 16px — JetBrains Mono 400, body paragraphs */
-  --font-size-code-m: 0.875rem;    /* 14px — JetBrains Mono 400, meta text, date ranges */
-  --font-size-button-u: 0.875rem;  /* 14px — Inter 700, button labels */
-  --font-size-label-u-m: 0.875rem; /* 14px — Inter 400, stat card sub-labels */
+  --animate-reply: reply 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes reply {
+    from {
+      transform: translateY(8px);
+    }
+  }
 }
 
 @layer base {
-  /* Light theme: use slate-800 for brand1 — clean, professional, no color clash */
-  :root:not(.dark):not(.midnight_steel) {
-    --color-brand1: #1e293b;
-    --color-brand2: #334155;
-  }
-
-  .dark {
-    --color-background: hsl(20 14.3% 4.1%);
-    --color-foreground: hsl(60 9.1% 97.8%);
-    --color-card: hsl(20 14.3% 4.1%);
-    --color-card-foreground: hsl(60 9.1% 97.8%);
-    --color-popover: hsl(20 14.3% 4.1%);
-    --color-popover-foreground: hsl(60 9.1% 97.8%);
-    --color-primary: hsl(60 9.1% 97.8%);
-    --color-primary-foreground: hsl(24 9.8% 10%);
-    --color-secondary: hsl(12 6.5% 15.1%);
-    --color-secondary-foreground: hsl(60 9.1% 97.8%);
-    --color-muted: hsl(12 6.5% 15.1%);
-    --color-muted-foreground: hsl(24 5.4% 63.9%);
-    --color-accent: hsl(12 6.5% 15.1%);
-    --color-accent-foreground: hsl(60 9.1% 97.8%);
-    --color-destructive: hsl(0 62.8% 30.6%);
-    --color-border: hsl(12 6.5% 15.1%);
-    --color-input: hsl(12 6.5% 15.1%);
-    --color-ring: hsl(24 5.7% 82.9%);
-  }
-
-  .midnight_steel {
-    --color-background: hsl(210 13% 19%);
-    --color-foreground: hsl(210 10% 95%);
-    --color-card: hsl(213 15% 12%);
-    --color-card-foreground: hsl(213 11% 76%);
-    --color-popover: hsl(200 100% 5%);
-    --color-popover-foreground: hsl(60 9.1% 97.8%);
-    --color-primary: hsl(60 9.1% 97.8%);
-    --color-primary-foreground: hsl(200 100% 5%);
-    --color-secondary: hsl(200 100% 5%);
-    --color-secondary-foreground: hsl(60 9.1% 97.8%);
-    --color-muted: hsl(200 100% 5%);
-    --color-muted-foreground: hsl(60 9.1% 97.8%);
-    --color-accent: hsl(200 100% 5%);
-    --color-accent-foreground: hsl(60 9.1% 97.8%);
-    --color-destructive: hsl(0 62.8% 30.6%);
-    --color-border: hsl(200 100% 5%);
-    --color-input: hsl(200 100% 5%);
-    --color-ring: hsl(200 100% 5%);
-  }
-
   * {
     @apply border-border;
   }
 
+  html,
   body {
-    @apply bg-background text-foreground;
+    overflow-x: clip;
   }
 
-  /* Contrast audit (WCAG 2.2 AA — 4.5:1 minimum):
-     Light: muted-foreground hsl(215 16% 47%) on #FFFFFF → 4.6:1 ✓
-     Dark: muted-foreground #A49E99 on #0D0B0A → 7.36:1 ✓
-     midnight_steel: card-foreground #BABEC9 on #1A1E26 → 8.19:1 ✓ */
+  body {
+    @apply bg-ground text-ink;
+    color-scheme: dark;
+  }
+
+  ::selection {
+    background: var(--color-brand1);
+    color: var(--color-on-accent);
+  }
+
+  html {
+    scrollbar-color: var(--color-ground-2) var(--color-ground);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-brand1);
     outline-offset: 3px;
-    border-radius: var(--radius-sm);
-    box-shadow: 0 0 0 4px oklch(from var(--color-brand1) l c h / 0.2);
+    transition: none;
   }
 
-  /* Remove default outline only when :focus-visible is supported */
   :focus:not(:focus-visible) {
     outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Liquid glass: only for surfaces that float over the page (the ask panel, the contact panel). */
+  .liquid {
+    background: var(--color-glass);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid var(--color-line);
+    box-shadow:
+      inset 0 1px 0 var(--color-glass-hi),
+      inset 0 -1px 0 var(--color-glass-lo),
+      0 40px 80px -30px var(--color-shade);
+  }
+
+  /* Sticky header: frosted so content scrolling beneath it never fights the links. */
+  .site-bar {
+    background: var(--color-bar);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .site-bar,
+    .liquid {
+      background: var(--color-ground-2);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .liquid {
+      background: var(--color-ground-2);
+      border-color: var(--color-ink-2);
+    }
   }
 }

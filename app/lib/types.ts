@@ -5,24 +5,21 @@
 
 export type SkillCategory = 'Frontend' | 'Backend' | 'Mobile' | 'LLM/AI' | 'Tools'
 export type SkillProficiency = 'core' | 'proficient' | 'familiar'
-export type ProjectType = 'web' | 'mobile'
 
-export interface ProjectReference {
-  title: string
-  description?: string
+/** One fact from the CV, set large on a project. */
+export interface ProjectFact {
+  value: string
+  label: string
 }
 
 export interface Project {
   title: string
+  /** Must match an Experience.company so the project lists under that employer. */
+  company: string
   description: string
   techStack: string[]
-  screenshotPath?: string
-  role: string
-  company: string
-  type: ProjectType
+  fact?: ProjectFact
   liveUrl?: string
-  githubUrl?: string
-  caseStudyUrl?: string
 }
 
 export interface Experience {
@@ -30,8 +27,8 @@ export interface Experience {
   role: string
   dateRange: string
   location: 'Remote'
-  responsibilities: string[]
-  projects: ProjectReference[]
+  /** Shown when the role has no products to list, or to frame them. */
+  summary?: string
 }
 
 export interface Education {
@@ -45,13 +42,6 @@ export interface Skill {
   name: string
   category: SkillCategory
   proficiency: SkillProficiency
-  icon?: string
-}
-
-export interface PersonalStats {
-  yearsExperience: number
-  projectsCompleted: number
-  technologiesUsed: number
 }
 
 export interface PersonalInfo {
@@ -61,19 +51,18 @@ export interface PersonalInfo {
   whatsApp: string
   github: string
   linkedIn: string
+  location: string
   bio: string
-  stats: PersonalStats
+}
+
+/** A question a visitor can tap in the hero, answered from the CV. */
+export interface AskQuestion {
+  question: string
+  answer: string
+  source: string
 }
 
 export interface NavLink {
   label: string
   href: string
 }
-
-export interface AboutSegment {
-  text: string
-  highlight?: boolean
-  href?: string
-}
-
-export type AboutParagraph = AboutSegment[]

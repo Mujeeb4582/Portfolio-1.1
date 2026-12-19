@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { ASK_QUESTIONS, EXPERIENCE, PERSONAL_INFO, PROJECTS, SKILL_GROUPS } from '@/app/lib/constant'
+import { ASK_QUESTIONS, EXPERIENCE, PERSONAL_INFO, PROJECTS, SKILL_GROUPS, SKILLS } from '@/app/lib/constant'
 import { AskHero } from '@/app/ui/homepage/askHero'
 import { BeforeSection } from '@/app/ui/homepage/beforeSection'
 import { ContactSection, SiteFooter } from '@/app/ui/homepage/contactSection'
@@ -50,6 +50,12 @@ describe('AskHero', () => {
 })
 
 describe('NowSection', () => {
+  it('leads with the AcceliDx role and dates', () => {
+    render(<NowSection />)
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('What I’m building at AcceliDx')
+    expect(screen.getByText(/Senior Full-Stack Web Developer, Apr 2026 – Present/)).toBeInTheDocument()
+  })
+
   it('shows only the current employer’s projects with their facts', () => {
     render(<NowSection />)
     const current = PROJECTS.filter((p) => p.company === EXPERIENCE[0].company)
@@ -85,11 +91,28 @@ describe('BeforeSection', () => {
   })
 })
 
+describe('live project links', () => {
+  it('links every project that has a live URL, across Now and Before', () => {
+    const { container } = render(
+      <>
+        <NowSection />
+        <BeforeSection />
+      </>
+    )
+    const live = PROJECTS.filter((p) => p.liveUrl).map((p) => p.liveUrl)
+    const hrefs = [...container.querySelectorAll('a[href^="http"]')].map((a) => a.getAttribute('href'))
+    expect(hrefs.sort()).toEqual([...live].sort())
+  })
+})
+
 describe('StackSection', () => {
-  it('renders every skill group heading', () => {
+  it('renders every skill group and every skill', () => {
     render(<StackSection />)
     SKILL_GROUPS.forEach((g) => expect(screen.getByText(g.label)).toBeInTheDocument())
-    expect(screen.getByText(/OpenAI Realtime API/)).toBeInTheDocument()
+    const listed = screen
+      .getAllByRole('definition')
+      .flatMap((dd) => (dd.textContent ?? '').split(', '))
+    expect(listed.sort()).toEqual(SKILLS.map((s) => s.name).sort())
   })
 })
 

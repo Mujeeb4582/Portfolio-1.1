@@ -6,7 +6,7 @@ export function NowSection() {
   const projects = PROJECTS.filter((p) => p.company === current.company)
 
   return (
-    <section id="now" aria-labelledby="now-heading" className="scroll-mt-8 py-20">
+    <section id="now" aria-labelledby="now-heading" className="scroll-mt-32 py-20 sm:scroll-mt-24">
       <h2 id="now-heading" className="text-4xl font-semibold leading-tight tracking-[-0.025em]">
         What I’m building at {current.company}
       </h2>

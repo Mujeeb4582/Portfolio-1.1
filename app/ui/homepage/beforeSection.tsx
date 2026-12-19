@@ -5,7 +5,7 @@ export function BeforeSection() {
   const earlier = EXPERIENCE.slice(1)
 
   return (
-    <section id="before" aria-labelledby="before-heading" className="scroll-mt-8 py-20">
+    <section id="before" aria-labelledby="before-heading" className="scroll-mt-32 py-20 sm:scroll-mt-24">
       <h2 id="before-heading" className="text-4xl font-semibold leading-tight tracking-[-0.025em]">
         Before AcceliDx: {earlier.length} remote roles
       </h2>

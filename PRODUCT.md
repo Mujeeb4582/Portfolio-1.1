@@ -36,7 +36,7 @@ Visitors arrive from LinkedIn, Wellfound, job applications and the CV's portfoli
 ## Evidence on Hand
 
 - Real facts from the CV: 3+ years in production, 5 products at Wonder Crafts, 6,800+ automated test cases and 6 CI gates on the Wellness Mirror, 350+ pgTAP checks on the women's health app, 1,300+ hours at Microverse.
-- Live links: women-health.accelidx.com, runbuildable.com, re-view.ai, lstn.ai, wellshared.ai.
+- Live links: women-health.accelidx.com, runbuildable.com, re-view.ai, lstn.ai.
 - Photo: `public/profile.jpg`.
 - Absent, never to be invented: testimonials, client logos, usage or revenue metrics, voice start times (never measured), product screenshots (none are in the repo yet).
 

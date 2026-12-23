@@ -126,7 +126,6 @@ export const PROJECTS: Project[] = [
     description:
       'Contextual ad placement. I built the React and Firebase web app and the WellShared Chrome extension.',
     techStack: ['React', 'Redux', 'Firebase', 'Chrome Extension'],
-    liveUrl: 'https://wellshared.ai/',
   },
   {
     title: 'Routinish',

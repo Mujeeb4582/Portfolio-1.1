@@ -1,6 +1,16 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { ASK_QUESTIONS, EXPERIENCE, PERSONAL_INFO, PROJECTS, SKILL_GROUPS, SKILLS } from '@/app/lib/constant'
+import {
+  ASK_QUESTIONS,
+  EXPERIENCE,
+  PERSONAL_INFO,
+  PROJECTS,
+  SITE_URL,
+  SKILL_GROUPS,
+  SKILLS,
+} from '@/app/lib/constant'
+import robots from '@/app/robots'
+import sitemap from '@/app/sitemap'
 import { AskHero } from '@/app/ui/homepage/askHero'
 import { BeforeSection } from '@/app/ui/homepage/beforeSection'
 import { ContactSection, SiteFooter } from '@/app/ui/homepage/contactSection'
@@ -9,6 +19,13 @@ import { SiteHeader } from '@/app/ui/homepage/siteHeader'
 import { StackSection } from '@/app/ui/homepage/stackSection'
 
 const mailto = `mailto:${PERSONAL_INFO.email}`
+
+describe('SEO files', () => {
+  it('point robots.txt and the sitemap at the same site address', () => {
+    expect(robots().sitemap).toBe(`${SITE_URL}/sitemap.xml`)
+    expect(sitemap()[0].url).toBe(SITE_URL)
+  })
+})
 
 describe('SiteHeader', () => {
   it('links to each section, the CV and email', () => {

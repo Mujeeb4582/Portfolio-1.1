@@ -1,8 +1,8 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 import { Inter, JetBrains_Mono } from 'next/font/google'
-import { PERSONAL_INFO } from '@/app/lib/constant'
+import { PERSONAL_INFO, SITE_URL } from '@/app/lib/constant'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -15,7 +15,6 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '700'],
 })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mujeeb-portfolio-v1.vercel.app'
 const metadataBase = new URL(SITE_URL)
 const title = `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`
 // The bio's first sentence fits the ~160-character meta description without cutting a word.
@@ -25,6 +24,7 @@ export const metadata: Metadata = {
   metadataBase,
   title,
   description,
+  alternates: { canonical: '/' },
   openGraph: {
     title,
     description,
@@ -48,6 +48,9 @@ export const metadata: Metadata = {
   },
 }
 
+// matches --color-ground, so the mobile browser bar blends into the page
+export const viewport: Viewport = { themeColor: '#1A1E23', colorScheme: 'dark' }
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -64,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
+    <html lang="en" className="motion-safe:scroll-smooth" data-scroll-behavior="smooth">
       <head>
         <script
           type="application/ld+json"

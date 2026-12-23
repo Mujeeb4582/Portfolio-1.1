@@ -302,5 +302,8 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Stack', href: '#stack' },
 ]
 
+/** Canonical address, used by the metadata, sitemap and robots.txt. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mujeeb-portfolio-v1.vercel.app'
+
 /** Path of the downloadable CV in /public. */
 export const CV_PATH = '/mujeeb-resume.pdf'

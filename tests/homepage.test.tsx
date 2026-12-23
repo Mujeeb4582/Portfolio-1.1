@@ -14,7 +14,7 @@ describe('SiteHeader', () => {
   it('links to each section, the CV and email', () => {
     render(<SiteHeader />)
     const nav = screen.getByRole('navigation', { name: 'Sections' })
-    expect(within(nav).getByRole('link', { name: 'Now' })).toHaveAttribute('href', '#now')
+    expect(within(nav).getByRole('link', { name: 'Recent' })).toHaveAttribute('href', '#recent')
     expect(within(nav).getByRole('link', { name: 'Before' })).toHaveAttribute('href', '#before')
     expect(within(nav).getByRole('link', { name: 'Stack' })).toHaveAttribute('href', '#stack')
     expect(within(nav).getByRole('link', { name: 'CV' })).toHaveAttribute('href', '/mujeeb-resume.pdf')
@@ -52,11 +52,11 @@ describe('AskHero', () => {
 describe('NowSection', () => {
   it('leads with the AcceliDx role and dates', () => {
     render(<NowSection />)
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('What I’m building at AcceliDx')
-    expect(screen.getByText(/Senior Full-Stack Web Developer, Apr 2026 – Present/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('What I built at AcceliDx')
+    expect(screen.getByText(/Senior Full-Stack Web Developer, Apr 2026 – Dec 2026/)).toBeInTheDocument()
   })
 
-  it('shows only the current employer’s projects with their facts', () => {
+  it('shows only the most recent employer’s projects with their facts', () => {
     render(<NowSection />)
     const current = PROJECTS.filter((p) => p.company === EXPERIENCE[0].company)
     expect(screen.getAllByRole('article')).toHaveLength(current.length)

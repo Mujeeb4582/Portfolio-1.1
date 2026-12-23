@@ -1,14 +1,14 @@
 import { EXPERIENCE, PROJECTS } from '@/app/lib/constant'
 
-/** The current role and its products, each led by one fact from the CV set large. */
+/** The most recent role and its products, led by facts from the CV set large. */
 export function NowSection() {
   const [current] = EXPERIENCE
   const projects = PROJECTS.filter((p) => p.company === current.company)
 
   return (
-    <section id="now" aria-labelledby="now-heading" className="scroll-mt-32 py-20 sm:scroll-mt-24">
-      <h2 id="now-heading" className="text-4xl font-semibold leading-tight tracking-[-0.025em]">
-        What I’m building at {current.company}
+    <section id="recent" aria-labelledby="recent-heading" className="scroll-mt-32 py-20 sm:scroll-mt-24">
+      <h2 id="recent-heading" className="text-4xl font-semibold leading-tight tracking-[-0.025em]">
+        What I built at {current.company}
       </h2>
       <p className="mt-3 max-w-[65ch] text-ink-2">
         {current.role}, {current.dateRange}. {current.summary}

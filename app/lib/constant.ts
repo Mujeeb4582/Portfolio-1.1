@@ -21,7 +21,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   github: 'https://github.com/Mujeeb4582',
   linkedIn: 'https://www.linkedin.com/in/rahman-mujeeb/',
   location: 'Karachi, Pakistan. I work remotely.',
-  bio: "I’m a senior full-stack and AI integration engineer with 3+ years of production work in TypeScript, Next.js, React, React Native, Node.js and Python. At AcceliDx, a health-tech startup, I’m the only developer: I build, test and ship a women’s health app for web, Android and iOS, and I built a smart-mirror voice coach on the OpenAI Realtime API with face and voice sign-in. Before that I worked on five products at Wonder Crafts and on React Native apps for a ride-hailing company and Saudi Arabia’s Ministry of Investment.",
+  bio: "I’m a senior full-stack and AI integration engineer with 3+ years of production work in TypeScript, Next.js, React, React Native, Node.js and Python. At AcceliDx, a Singapore health-tech startup, I was the sole developer of a women’s health app that is live with early testers, and I built real-time voice AI coaches for a smart mirror on the OpenAI Realtime API. Before that I worked on five products at Wonder Crafts and on React Native apps for a ride-hailing company and Saudi Arabia’s Ministry of Investment.",
 }
 
 // ---------------------------------------------------------------------------
@@ -30,15 +30,15 @@ export const PERSONAL_INFO: PersonalInfo = {
 
 export const ASK_QUESTIONS: AskQuestion[] = [
   {
-    question: 'What are you working on now?',
+    question: 'What did you build most recently?',
     answer:
-      "Two things at AcceliDx. A women’s health app that runs on web, Android and iOS, and a voice coach for a smart mirror, built on the OpenAI Realtime API with face and voice sign-in. I’m the only developer, so I design, build, test and deploy all of it.",
-    source: 'AcceliDx, since April 2026',
+      "A women’s health app at AcceliDx: web, admin panel and mobile, built in about four weeks as the sole developer and live with early testers. Before that, a voice AI coach for a smart mirror on the OpenAI Realtime API, which you can interrupt mid-sentence.",
+    source: 'AcceliDx, April to December 2026',
   },
   {
     question: 'How do you test your work?',
     answer:
-      "The smart-mirror project has about 11,000 automated tests, and six CI gates run on every push. On the health app, pgTAP tests check on every run that one user can never read another user’s health data.",
+      "The Wellness Mirror has 6,800+ automated test cases, and six CI gates run on every pull request. On the women’s health app, 350+ pgTAP checks cover the database access rules, including that one user can’t read another user’s health data.",
     source: 'Vitest, Playwright, pgTAP, GitHub Actions',
   },
   {
@@ -55,29 +55,11 @@ export const ASK_QUESTIONS: AskQuestion[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: 'Smart-Mirror Voice Companion',
-    company: 'AcceliDx',
-    description:
-      'A voice health coach for a 32-inch mirror and a phone. Sessions are pre-warmed so they start in under 300 ms, people can interrupt the coach mid-sentence, and returning users sign in with their face and voice through a FastAPI service. It is a prototype, paused before public release.',
-    fact: { value: '<300 ms', label: 'to start a voice session' },
-    techStack: [
-      'Next.js 16',
-      'React 19',
-      'TypeScript',
-      'FastAPI',
-      'OpenAI Realtime API',
-      'InsightFace',
-      'WeSpeaker',
-      'Docker',
-      'Hetzner',
-    ],
-  },
-  {
     title: "Women’s Health Software",
     company: 'AcceliDx',
     description:
-      "Cycle tracking and daily check-ins for a client, live and used by the CEO, CTO and early testers. Postgres row-level security keeps each woman’s data in her own rows, and pgTAP tests check those rules on every run. Check-ins can be spoken; a self-hosted Whisper model transcribes them.",
-    fact: { value: '3 platforms', label: 'web, Android and iOS on one account' },
+      "Cycle tracking and daily check-ins for a client, live in early access and used by the CEO, CTO and early testers. I was the sole developer of the web app, the admin panel and the Expo mobile app, which is tested on Android so far. Postgres row-level security keeps each woman’s data in her own rows, backed by 350+ pgTAP checks. Check-ins can be spoken; a self-hosted Whisper model transcribes them.",
+    fact: { value: '4 weeks', label: 'to build the web, admin and mobile apps' },
     techStack: [
       'Next.js 16',
       'Expo',
@@ -89,6 +71,30 @@ export const PROJECTS: Project[] = [
       'pgTAP',
     ],
     liveUrl: 'https://women-health.accelidx.com',
+  },
+  {
+    title: 'Wellness Mirror',
+    company: 'AcceliDx',
+    description:
+      'A voice AI wellness coach for a 32-inch mirror and a phone, built on the OpenAI Realtime API. People can interrupt the coach mid-sentence, the OpenAI key never reaches the mirror, and six CI gates check, among other things, that profiles stay isolated. It is a prototype, paused before public release.',
+    fact: { value: '6,800+', label: 'automated test cases' },
+    techStack: [
+      'Next.js 16',
+      'React 19',
+      'TypeScript',
+      'OpenAI Realtime API',
+      'WebRTC',
+      'Supabase',
+      'pgTAP',
+      'Playwright',
+    ],
+  },
+  {
+    title: 'Smart-Mirror and Health-Coach',
+    company: 'AcceliDx',
+    description:
+      'An earlier mirror prototype and a web wellness platform, built with teammates. I led the realtime voice work and built the FastAPI backend for face and voice sign-in, the voice login with replay checks, and the lab-report upload that reads results with OCR.',
+    techStack: ['FastAPI', 'Python', 'OpenAI Realtime API', 'InsightFace', 'WeSpeaker', 'Docker', 'Hetzner'],
   },
   {
     title: 'Buildable',
@@ -152,9 +158,9 @@ export const EXPERIENCE: Experience[] = [
   {
     company: 'AcceliDx',
     role: 'Senior Full-Stack Web Developer',
-    dateRange: 'Apr 2026 – Present',
+    dateRange: 'Apr 2026 – Dec 2026',
     location: 'Remote',
-    summary: "I’m the only developer at this early-stage health-tech startup, so I design, build, test and deploy everything.",
+    summary: "An early-stage health-tech startup in Singapore, where I owned products from the client’s spec to deployment.",
   },
   {
     company: 'Wonder Crafts',
@@ -291,7 +297,7 @@ export const SKILLS: Skill[] = [
 // ---------------------------------------------------------------------------
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Now', href: '#now' },
+  { label: 'Recent', href: '#recent' },
   { label: 'Before', href: '#before' },
   { label: 'Stack', href: '#stack' },
 ]

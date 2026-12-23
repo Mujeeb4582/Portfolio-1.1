@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '700'],
 })
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mujeeb.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mujeeb-portfolio-v1.vercel.app'
 const metadataBase = new URL(SITE_URL)
 const title = `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`
 // The bio's first sentence fits the ~160-character meta description without cutting a word.

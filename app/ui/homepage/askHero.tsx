@@ -22,7 +22,7 @@ export function AskHero() {
         I build AI you can talk to.
       </h1>
       <p className="mx-auto mt-6 max-w-[40ch] text-xl text-balance text-ink-2">
-        I’m the only developer at AcceliDx, a health-tech startup.
+        I’m a senior full-stack engineer, open to remote roles.
       </p>
 
       {/* actions sit above the panel so the hire action is on the first screen at 1280x800 */}

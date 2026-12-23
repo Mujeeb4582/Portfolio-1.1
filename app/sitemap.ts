@@ -1,13 +1,11 @@
 import type { MetadataRoute } from 'next'
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mujeeb.vercel.app'
-const LAST_MODIFIED = '2026-04-21'
+import { SITE_URL } from '@/app/lib/constant'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      lastModified: LAST_MODIFIED,
+      lastModified: new Date() /* the page is static, so this is the deploy date */,
       changeFrequency: 'monthly',
       priority: 1,
     },
